@@ -33,17 +33,17 @@ const layer = (p: Partial<Layer>): Layer => ({
 export const PRESETS: Record<string, Design> = {
   "Classic linear": {
     a: layer({ type: "lines", pitch: 3, width: 1.5 }),
-    b: layer({ type: "lines", pitch: 3, width: 1.5, angle: 4, spin: 0.6 }),
+    b: layer({ type: "lines", pitch: 3, width: 1.5, angle: 4, spin: 2 }),
     viewSize: 160, light: "#ffcf8a", background: "#0b0b0d", view: "combined",
   },
   "Ring ripple": {
     a: layer({ type: "rings", pitch: 4, width: 2 }),
-    b: layer({ type: "rings", pitch: 4, width: 2, offsetX: 6 }),
+    b: layer({ type: "rings", pitch: 4, width: 2, offsetX: 6, spin: 30 }),
     viewSize: 200, light: "#ffe2b8", background: "#0b0b0d", view: "combined",
   },
   "Radial bloom": {
     a: layer({ type: "rays", pitch: 2, width: 1, count: 120 }),
-    b: layer({ type: "rays", pitch: 2, width: 1, count: 120, offsetX: 5, spin: 0.4 }),
+    b: layer({ type: "rays", pitch: 2, width: 1, count: 120, offsetX: 5, spin: 3 }),
     viewSize: 200, light: "#ffd6a0", background: "#0b0b0d", view: "combined",
   },
   "Spiral vortex": {
@@ -53,7 +53,7 @@ export const PRESETS: Record<string, Design> = {
   },
   "Dot field": {
     a: layer({ type: "dots", pitch: 4, width: 2.6 }),
-    b: layer({ type: "dots", pitch: 4, width: 2.6, angle: 5, spin: 0.5 }),
+    b: layer({ type: "dots", pitch: 4, width: 2.6, angle: 5, spin: 2 }),
     viewSize: 140, light: "#fff1d6", background: "#0b0b0d", view: "combined",
   },
 };

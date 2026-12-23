@@ -110,10 +110,14 @@ look.add(design, "viewSize", 20, 400, 1).name("Field of view (mm)").onChange(onC
 look.addColor(design, "light").name("Light").onChange(onChange);
 look.addColor(design, "background").name("Background").onChange(onChange);
 
-const actions = {
+const actions: Record<string, () => void> = {
   playPause() {
     if (playing) { pausedAt = time(); playing = false; }
     else { t0 = performance.now() - pausedAt * 1000; playing = true; }
+    playBtn.name(playing ? "⏸ Pause spin" : "▶ Play spin");
+    if (playing && design.a.spin === 0 && design.b.spin === 0) {
+      flash("Both layers have Spin 0°/s. Set Spin in Layer A or B to see movement.");
+    }
   },
   bakeSpin() {
     // Freeze the current animated angles into the design (so export = what you see).
@@ -164,7 +168,7 @@ const actions = {
 };
 
 const act = gui.addFolder("Actions");
-act.add(actions, "playPause").name("⏯ Play / pause spin");
+const playBtn = act.add(actions, "playPause").name("⏸ Pause spin");
 act.add(actions, "bakeSpin").name("📌 Freeze current angles");
 act.add(actions, "randomize").name("🎲 Randomize");
 act.add(actions, "copyLink").name("🔗 Copy share link");

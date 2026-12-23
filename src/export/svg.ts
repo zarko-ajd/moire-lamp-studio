@@ -3,7 +3,7 @@ import type { Design, Layer } from "../state";
 // Vector export of one layer, in real millimetres, for laser cutting or plotting.
 // Black = opaque ink (material that stays). The red hairline is the panel outline.
 // Geometry is generated in the layer's own frame and placed with a transform that
-// mirrors the shader: p = offset + R(angle) · q, with SVG's y axis flipped.
+// mirrors the shader: p = R(angle) · (q + offset), with SVG's y axis flipped.
 
 const f = (n: number) => +n.toFixed(3);
 
@@ -85,7 +85,7 @@ export function layerToSvg(d: Design, which: "a" | "b", sizeMm = d.viewSize, ang
   <!-- Moiré Lamp Studio · layer ${which.toUpperCase()} · ${l.type} · pitch ${l.pitch} mm · width ${l.width} mm · angle ${f(angle)}° -->
   <defs><clipPath id="panel"><rect width="${sizeMm}" height="${sizeMm}"/></clipPath></defs>
   <g clip-path="url(#panel)" fill="#000">
-    <g transform="translate(${c} ${c}) scale(1 -1) translate(${l.offsetX} ${l.offsetY}) rotate(${f(angle)})">${shapes}</g>
+    <g transform="translate(${c} ${c}) scale(1 -1) rotate(${f(angle)}) translate(${l.offsetX} ${l.offsetY})">${shapes}</g>
   </g>
   <rect width="${sizeMm}" height="${sizeMm}" fill="none" stroke="#f00" stroke-width="0.1"/>
 </svg>`;

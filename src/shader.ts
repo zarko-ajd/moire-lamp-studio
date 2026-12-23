@@ -47,9 +47,10 @@ export const fragmentShader = /* glsl */ `
   }
 
   float ink(int type, vec2 p, float px, float pitch, float width, float angle, vec2 offset, float count) {
-    vec2 q = p - offset;
+    // The shell rotates around the lamp axis (origin) and carries its offset with it,
+    // so an off-centre pattern orbits as it spins: p = R(angle)·(q + offset).
     float c = cos(-angle), s = sin(-angle);
-    q = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
+    vec2 q = vec2(c * p.x - s * p.y, s * p.x + c * p.y) - offset;
     float duty = clamp(width / pitch, 0.0, 1.0);
 
     if (type == 0) {                        // lines
